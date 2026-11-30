@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Nav from '@/components/Nav.js';
 import AutoRefresh from '@/components/AutoRefresh.js';
 import { loadT } from '@/lib/page.js';
+import { CREDIT_NAME, CREDIT_WHATSAPP } from '@/lib/links.js';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +25,10 @@ export default async function SiteLayout({ children }) {
       <footer className="foot">
         <div className="wrap">
           {name} · {T.settings.subtitle || 'Football 8 contre 8'} · <Link href="/admin">Espace organisateurs</Link>
+          <p className="credit">
+            Site réalisé par <a href={CREDIT_WHATSAPP} target="_blank" rel="noopener noreferrer">{CREDIT_NAME}</a> · Vous voulez un site ?{' '}
+            <a href={CREDIT_WHATSAPP} target="_blank" rel="noopener noreferrer">Contactez-moi sur WhatsApp</a>
+          </p>
         </div>
       </footer>
       <AutoRefresh seconds={10} />

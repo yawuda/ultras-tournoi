@@ -271,3 +271,24 @@ body:has(.site) { background: #0b0d11; }
   .std2 table.t td.team a { min-width: 0; }
   .std2 table.t td.team span.tn { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 }
+
+/* Bannière photos de l'accueil */
+.photo-banner { margin-top: 20px; display: flex; align-items: center; gap: 16px; background: var(--blue); color: #fff; border-radius: 16px; padding: 18px 20px; }
+.site .photo-banner, .site .photo-banner:hover { color: #fff; }
+.photo-banner:hover { background: var(--blue-d); }
+.photo-banner svg { flex-shrink: 0; }
+.pb-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pb-text b { font-family: var(--disp); font-weight: 700; font-size: 26px; line-height: 1; text-transform: uppercase; letter-spacing: 0.5px; }
+.pb-text span { font-size: 13px; color: #dbe6f7; }
+.pb-cta { margin-left: auto; flex-shrink: 0; background: #fff; color: var(--blue-d); font-weight: 700; font-size: 14px; border-radius: 999px; padding: 10px 18px; white-space: nowrap; }
+.pb-short { display: none; }
+@media (max-width: 600px) {
+  .photo-banner { padding: 14px; gap: 10px; }
+  .photo-banner svg { width: 24px; height: 24px; }
+  .pb-text b { font-size: 19px; line-height: 1.05; }
+  .pb-text span { display: none; }
+  .pb-cta { padding: 8px 12px; font-size: 13px; }
+  .pb-long { display: none; }
+  .pb-short { display: inline; }
+}
+.credit { margin: 6px 0 0; font-size: 12px; }

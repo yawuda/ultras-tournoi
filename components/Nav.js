@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { PHOTOS_URL } from '@/lib/links.js';
 
 const ICONS = {
   home: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z',
@@ -18,7 +19,7 @@ const LINKS = [
   ['/equipes', 'Équipes', 'shield'],
   ['/joueurs', 'Joueurs', 'user'],
   ['/statistiques', 'Stats', 'bars'],
-  ['https://diemciprod.pixieset.com/folder/N16r509vginb/', 'Photos', 'camera', true],
+  [PHOTOS_URL, 'Photos', 'camera', true],
 ];
 
 export default function Nav() {
