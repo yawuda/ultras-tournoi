@@ -3,6 +3,7 @@ import { loadT } from '@/lib/page.js';
 import { groupsOf, bestThirdsCount, directSpots, tournamentStats, qualifiedTeams, playerStats, ranking } from '@/lib/engine.js';
 import { fmtDay, fullName, fr } from '@/lib/format.js';
 import { PHOTOS_URL, PHOTOS_NOTE_DEFAULT } from '@/lib/links.js';
+import TrackedLink from '@/components/TrackedLink.js';
 import { MatchCard, StandingsTable, TeamBadge, Avatar, RankList } from '@/components/ui.js';
 
 export default async function Home() {
@@ -30,14 +31,14 @@ export default async function Home() {
       </section>
 
       <div className="wrap">
-        <a className="photo-banner" href={PHOTOS_URL} target="_blank" rel="noopener noreferrer">
+        <TrackedLink event="Photos" source="Bannière accueil" className="photo-banner" href={PHOTOS_URL} target="_blank" rel="noopener noreferrer">
           <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 8h3l2-3h6l2 3h3v12H4zM12 17a4 4 0 100-8 4 4 0 000 8z" /></svg>
           <span className="pb-text">
             <b>Découvrez les photos du tournoi</b>
             {(s.photos_note ?? PHOTOS_NOTE_DEFAULT) ? <span>{s.photos_note ?? PHOTOS_NOTE_DEFAULT}</span> : null}
           </span>
           <span className="pb-cta"><span className="pb-long">Voir les photos</span><span className="pb-short">Voir</span> <span aria-hidden="true">→</span></span>
-        </a>
+        </TrackedLink>
 
         <section className="sec">
           <div className="sec-head">

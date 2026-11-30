@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { track } from '@vercel/analytics';
 import { PHOTOS_URL } from '@/lib/links.js';
 
 const ICONS = {
@@ -34,7 +35,7 @@ export default function Nav() {
         );
         if (external) {
           return (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer">
+            <a key={href} href={href} target="_blank" rel="noopener noreferrer" onClick={() => { try { track(label, { source: 'Onglet menu' }); } catch {} }}>
               {svg}
               {label}
             </a>
